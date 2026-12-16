@@ -40,7 +40,7 @@ There is no automated test suite, no linter configuration and no CI. The only re
 - Capture: `screencapture -i -s -x <temp file>` writes `screengrab-<UUID>.png` under `NSTemporaryDirectory()`. Exit status 1 is treated as a user cancel with no notification; any other non-zero status, a missing file, or a file under 100 bytes produces an error notification. The temp file is removed after processing.
 - OCR: `VNRecognizeTextRequest` with `.accurate` recognition level and language correction on. No recognition languages are set in code. The top candidate of each observation is joined with newlines. An empty result, an unreadable image or a Vision error all end in the "No text recognized in selection" notification.
 - Clipboard: written with `DispatchQueue.main.sync` from the background queue.
-- Logging: `debugLog` writes to the unified log (subsystem `com.ingmarsturm.screengrab-ocr`) and appends to `~/Library/Logs/screengrab-ocr.log` on a serial queue. Above 1,048,576 bytes the file is moved to `screengrab-ocr.log.1`, replacing any previous one.
+- Logging: `debugLog` writes to the unified log (subsystem set to the app's bundle identifier) and appends to `~/Library/Logs/screengrab-ocr.log` on a serial queue. Above 1,048,576 bytes the file is moved to `screengrab-ocr.log.1`, replacing any previous one.
 
 ## Conventions
 
@@ -51,7 +51,7 @@ There is no automated test suite, no linter configuration and no CI. The only re
 
 ## Things that must stay in sync
 
-- The bundle identifier `com.ingmarsturm.screengrab-ocr` appears in `Info.plist`, in the `codesign --identifier` argument of `build.sh`, and in the log subsystem and queue label in the Swift file.
+- The app's bundle identifier appears in `Info.plist`, in the `codesign --identifier` argument of `build.sh`, and in the log subsystem and queue label in the Swift file.
 - The app name `ScreengrabOCR` appears in `Info.plist` (name, display name, executable) and as `APP_NAME` in all three scripts. The Login Item is created and deleted by that name.
 - The hotkey is defined once in `registerHotKey()`, but its description is repeated in the menu item title, the failure notification, the last line of `install.sh` and the README.
 - The deployment target is `arm64-apple-macos12.0` in `build.sh` and `LSMinimumSystemVersion` 12.0 in `Info.plist`.
